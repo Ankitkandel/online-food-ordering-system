@@ -14,7 +14,6 @@ import org.springframework.util.CollectionUtils;
 
 import com.onlinefood.dto.CommonApiResponse;
 import com.onlinefood.dto.LocationResponse;
-import com.onlinefood.entity.Category;
 import com.onlinefood.entity.Food;
 import com.onlinefood.entity.Location;
 import com.onlinefood.entity.Restaurant;

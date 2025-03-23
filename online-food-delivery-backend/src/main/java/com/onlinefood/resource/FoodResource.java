@@ -22,13 +22,11 @@ import com.onlinefood.dto.FoodResponseDto;
 import com.onlinefood.entity.Category;
 import com.onlinefood.entity.Food;
 import com.onlinefood.entity.Restaurant;
-import com.onlinefood.entity.User;
 import com.onlinefood.exception.FoodSaveFailedException;
 import com.onlinefood.service.CategoryService;
 import com.onlinefood.service.FoodService;
 import com.onlinefood.service.RestaurantService;
 import com.onlinefood.service.StorageService;
-import com.onlinefood.service.UserService;
 import com.onlinefood.utility.Constants.FoodStatus;
 
 import jakarta.servlet.ServletOutputStream;
@@ -46,9 +44,6 @@ public class FoodResource {
 
 	@Autowired
 	private CategoryService categoryService;
-
-	@Autowired
-	private UserService userService;
 
 	@Autowired
 	private StorageService storageService;
