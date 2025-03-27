@@ -149,7 +149,7 @@ const Footer = () => {
           </div>
 
           <div class="text-center">
-            © 2023 Copyright:
+            © 2025 Ankit Copyright:
             <a class="text-color-3" href="#">
               fooddeliveryapp.com
             </a>
