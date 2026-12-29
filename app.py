@@ -6,180 +6,16 @@ import pickle
 
 from pathlib import Path
 
-# =========================================================
-# 1. APPLICATION CONFIGURATION
-# =========================================================
+# ==========================================================
+# 1. PAGE CONFIGURATION
+# ==========================================================
 
 st.set_page_config(
-    page_title="TasteWise | Food Recommendations",
+    page_title="TasteWise | Premium Food Experience",
     page_icon="🍽️",
     layout="wide",
     initial_sidebar_state="expanded"
 )
-
-# =========================================================
-# 2. CUSTOM DESIGN AND RESPONSIVE CSS
-# =========================================================
-
-st.markdown("""
-<style>
-
-/* Main application */
-.stApp {
-    background-color: #F7F8FA;
-    color: #202938;
-}
-
-.block-container {
-    max-width: 1250px;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-}
-
-/* Typography */
-h1, h2, h3 {
-    color: #172033;
-    font-weight: 700;
-}
-
-/* Hero section */
-.hero {
-    background: linear-gradient(120deg, #152C25, #246B4B);
-    padding: 35px 32px;
-    border-radius: 18px;
-    color: white;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    color: white;
-    font-size: 35px;
-    margin-bottom: 8px;
-}
-
-.hero p {
-    color: #E0EEE5;
-    font-size: 16px;
-    margin-bottom: 0;
-}
-
-/* Section headings */
-.section-heading {
-    font-size: 23px;
-    font-weight: 700;
-    color: #172033;
-    margin-top: 25px;
-    margin-bottom: 15px;
-}
-
-/* Recommendation cards */
-.food-card {
-    background: white;
-    border: 1px solid #E7EAEF;
-    border-radius: 15px;
-    padding: 20px;
-    min-height: 190px;
-    margin-bottom: 15px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.035);
-}
-
-.food-card h3 {
-    font-size: 19px;
-    margin-top: 5px;
-    margin-bottom: 10px;
-}
-
-.food-category {
-    display: inline-block;
-    background: #E9F5EE;
-    color: #246B4B;
-    padding: 5px 11px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.food-price {
-    font-size: 20px;
-    font-weight: 700;
-    color: #246B4B;
-    margin-top: 12px;
-}
-
-.food-description {
-    color: #6B7280;
-    font-size: 13px;
-}
-
-/* Metrics */
-div[data-testid="stMetric"] {
-    background: white;
-    padding: 15px;
-    border-radius: 12px;
-    border: 1px solid #E7EAEF;
-}
-
-/* Sidebar */
-section[data-testid="stSidebar"] {
-    background-color: #FFFFFF;
-    border-right: 1px solid #E7EAEF;
-}
-
-/* Buttons */
-.stButton > button {
-    border-radius: 9px;
-    font-weight: 600;
-}
-
-/* Dataframes */
-div[data-testid="stDataFrame"] {
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-/* Mobile responsiveness */
-@media only screen and (max-width: 768px) {
-
-    .block-container {
-        padding-left: 1rem;
-        padding-right: 1rem;
-        padding-top: 1rem;
-    }
-
-    .hero {
-        padding: 24px 18px;
-        border-radius: 13px;
-    }
-
-    .hero h1 {
-        font-size: 26px;
-    }
-
-    .hero p {
-        font-size: 14px;
-    }
-
-    .section-heading {
-        font-size: 20px;
-    }
-
-    .food-card {
-        padding: 16px;
-        min-height: auto;
-    }
-
-    div[data-testid="stMetric"] {
-        padding: 10px;
-    }
-}
-
-</style>
-""", unsafe_allow_html=True)
-
-
-# =========================================================
-# 3. PROJECT FILE LOCATIONS
-# =========================================================
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -188,9 +24,184 @@ MENU_PATH = BASE_DIR / "data" / "menu.csv"
 MODEL_PATH = BASE_DIR / "models" / "item_similarity.pkl"
 
 
-# =========================================================
-# 4. LOAD DATA
-# =========================================================
+# ==========================================================
+# 2. PROFESSIONAL VISUAL THEME
+# ==========================================================
+
+st.markdown("""
+<style>
+
+/* Main background */
+.stApp {
+    background: #F5F7F5;
+    color: #202B25;
+    font-family: Arial, sans-serif;
+}
+
+.block-container {
+    max-width: 1320px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background: #FFFFFF;
+    border-right: 1px solid #E7ECE8;
+}
+
+section[data-testid="stSidebar"] .block-container {
+    padding-top: 2rem;
+}
+
+/* Typography */
+h1, h2, h3 {
+    color: #193B2B !important;
+    letter-spacing: -0.5px;
+}
+
+p, label {
+    color: #59665E;
+}
+
+/* Main headings */
+.main-heading {
+    font-size: 29px;
+    font-weight: 750;
+    color: #193B2B;
+    margin-bottom: 4px;
+}
+
+.sub-heading {
+    color: #78847B;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+/* Hero section */
+.hero-panel {
+    background: linear-gradient(115deg, #153C2B, #276B48);
+    border-radius: 18px;
+    padding: 34px;
+    color: white;
+    margin-bottom: 28px;
+}
+
+.hero-panel h1 {
+    color: white !important;
+    font-size: 36px;
+    margin: 0;
+}
+
+.hero-panel p {
+    color: #E3EFE7;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+/* Metric cards */
+div[data-testid="stMetric"] {
+    background: #FFFFFF;
+    border: 1px solid #E8EEE9;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(20, 50, 30, 0.03);
+}
+
+div[data-testid="stMetricLabel"] {
+    color: #758078;
+}
+
+div[data-testid="stMetricValue"] {
+    color: #193B2B;
+    font-weight: 750;
+}
+
+/* Content cards */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: #FFFFFF;
+    border-radius: 15px;
+    border-color: #E6ECE7;
+}
+
+/* Buttons */
+.stButton button {
+    background: #246B47;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+    min-height: 42px;
+}
+
+.stButton button:hover {
+    background: #174B31;
+    color: white;
+    border: none;
+}
+
+/* Select boxes */
+div[data-baseweb="select"] > div {
+    border-radius: 9px;
+    border-color: #DDE5DF;
+}
+
+/* Data tables */
+div[data-testid="stDataFrame"] {
+    border: 1px solid #E5EBE6;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Dividers */
+hr {
+    border-color: #E5EBE6;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+
+    .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        padding-top: 1rem;
+    }
+
+    .hero-panel {
+        padding: 23px 18px;
+        border-radius: 13px;
+    }
+
+    .hero-panel h1 {
+        font-size: 27px;
+    }
+
+    .main-heading {
+        font-size: 23px;
+    }
+
+    div[data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    div[data-testid="stHorizontalBlock"] > div {
+        flex: 1 1 100% !important;
+        min-width: 100% !important;
+    }
+
+    div[data-testid="stMetric"] {
+        padding: 13px;
+    }
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
+# ==========================================================
+# 3. LOAD DATA
+# ==========================================================
 
 @st.cache_data
 def load_data():
@@ -201,27 +212,20 @@ def load_data():
     transactions.columns = transactions.columns.str.strip()
     menu.columns = menu.columns.str.strip()
 
-    required_transaction_columns = {
+    required_transactions = {
         "customer_id", "item_id", "quantity"
     }
 
-    required_menu_columns = {
+    required_menu = {
         "item_id", "item_name", "category", "price"
     }
 
-    if not required_transaction_columns.issubset(
-        transactions.columns
-    ):
-        raise ValueError(
-            "The transactions.csv file is missing required columns."
-        )
+    if not required_transactions.issubset(transactions.columns):
+        raise ValueError("Missing columns in transactions.csv")
 
-    if not required_menu_columns.issubset(menu.columns):
-        raise ValueError(
-            "The menu.csv file is missing required columns."
-        )
+    if not required_menu.issubset(menu.columns):
+        raise ValueError("Missing columns in menu.csv")
 
-    # Standardise IDs to avoid matching problems
     transactions["customer_id"] = (
         transactions["customer_id"].astype(str)
     )
@@ -233,52 +237,40 @@ def load_data():
     menu["item_id"] = menu["item_id"].astype(str)
 
     transactions["quantity"] = pd.to_numeric(
-        transactions["quantity"],
-        errors="coerce"
+        transactions["quantity"], errors="coerce"
     ).fillna(0)
 
     menu["price"] = pd.to_numeric(
-        menu["price"],
-        errors="coerce"
+        menu["price"], errors="coerce"
     ).fillna(0)
 
     return transactions, menu
 
 
-# =========================================================
-# 5. LOAD TRAINED MACHINE LEARNING MODEL
-# =========================================================
-
 @st.cache_resource
-def load_recommendation_model():
+def load_model():
 
     if not MODEL_PATH.exists():
         raise FileNotFoundError(
-            "The trained model was not found. "
-            "Please run train_model.py first."
+            "Trained model not found. Run train_model.py first."
         )
 
     with open(MODEL_PATH, "rb") as file:
-        similarity_df = pickle.load(file)
-
-    return similarity_df
+        return pickle.load(file)
 
 
 try:
-
     transactions, menu = load_data()
-
-    similarity_df = load_recommendation_model()
+    similarity_df = load_model()
 
 except Exception as error:
-
-    st.error(f"Application loading error: {error}")
+    st.error(f"Unable to load application data: {error}")
     st.stop()
 
 
-# =========================================================
-# 6. BUILD CUSTOMER-ITEM MATRIX
-# =========================================================
+# ==========================================================
+# 4. CUSTOMER-ITEM MATRIX
+# ==========================================================
 
 @st.cache_data
 def build_user_item_matrix(data):
@@ -291,82 +283,55 @@ def build_user_item_matrix(data):
         fill_value=0
     )
 
-    # Must match the preprocessing used in train_model.py
-    matrix = np.log1p(matrix)
-
-    return matrix
+    return np.log1p(matrix)
 
 
 user_item_matrix = build_user_item_matrix(transactions)
 
-
-# =========================================================
-# 7. CHECK MODEL COMPATIBILITY
-# =========================================================
-
-common_items = (
-    user_item_matrix.columns
-    .intersection(similarity_df.index)
+common_items = user_item_matrix.columns.intersection(
+    similarity_df.index
 )
 
 if len(common_items) == 0:
-
     st.error(
-        "The trained model does not match the transaction dataset. "
-        "Please retrain the model using train_model.py."
+        "The trained model and transaction data do not match. "
+        "Please retrain the model."
     )
-
     st.stop()
 
 
-# =========================================================
-# 8. RECOMMENDATION ENGINE
-# =========================================================
+# ==========================================================
+# 5. RECOMMENDATION ENGINE
+# ==========================================================
 
 def recommend_food(customer_id, top_n=5):
 
     if customer_id not in user_item_matrix.index:
         return pd.DataFrame()
 
-    purchase_history = user_item_matrix.loc[customer_id]
+    history = user_item_matrix.loc[customer_id]
 
-    purchase_history = purchase_history[
-        purchase_history > 0
+    history = history[history > 0]
+
+    history = history[
+        history.index.isin(common_items)
     ]
 
-    if purchase_history.empty:
+    if history.empty:
         return pd.DataFrame()
 
-    # Use items shared by the trained model and interaction matrix
-    purchase_history = purchase_history[
-        purchase_history.index.isin(common_items)
-    ]
-
-    if purchase_history.empty:
-        return pd.DataFrame()
-
-    # Calculate recommendation scores
     scores = similarity_df.loc[
         common_items, common_items
     ].dot(
-        purchase_history.reindex(
-            common_items,
-            fill_value=0
-        )
+        history.reindex(common_items, fill_value=0)
     )
 
-    # Exclude previously purchased items
-    purchased_items = purchase_history.index
-
     scores = scores.drop(
-        purchased_items,
+        history.index,
         errors="ignore"
     )
 
-    # Sort by recommendation score
-    scores = scores.sort_values(
-        ascending=False
-    )
+    scores = scores.sort_values(ascending=False)
 
     results = scores.head(top_n).rename(
         "recommendation_score"
@@ -377,18 +342,16 @@ def recommend_food(customer_id, top_n=5):
         "recommendation_score"
     ]
 
-    results = results.merge(
+    return results.merge(
         menu,
         on="item_id",
         how="inner"
     )
 
-    return results
 
-
-# =========================================================
-# 9. POPULAR FOOD FALLBACK
-# =========================================================
+# ==========================================================
+# 6. POPULAR FOOD FALLBACK
+# ==========================================================
 
 def popular_food(top_n=5, customer_id=None):
 
@@ -411,7 +374,7 @@ def popular_food(top_n=5, customer_id=None):
 
         purchased = purchased[
             purchased > 0
-        ].index.tolist()
+        ].index
 
         popular = popular[
             ~popular["item_id"].isin(purchased)
@@ -420,345 +383,470 @@ def popular_food(top_n=5, customer_id=None):
     return popular.head(top_n)
 
 
-# =========================================================
-# 10. APPLICATION HEADER
-# =========================================================
+# ==========================================================
+# 7. FOOD CATEGORY ICONS
+# ==========================================================
+
+def category_icon(category):
+
+    icons = {
+        "Pizza": "🍕",
+        "Burgers": "🍔",
+        "Drinks": "🥤",
+        "Sides": "🥗",
+        "Rice Meals": "🍛",
+        "Chicken": "🍗",
+        "Desserts": "🍰",
+        "Vegetarian": "🥦",
+        "Pasta": "🍝"
+    }
+
+    return icons.get(category, "🍽️")
+
+
+# ==========================================================
+# 8. SIDEBAR NAVIGATION
+# ==========================================================
+
+with st.sidebar:
+
+    st.markdown("## 🍽️ TasteWise")
+
+    st.caption("Your personalised food experience")
+
+    st.divider()
+
+    page = st.radio(
+        "NAVIGATION",
+        [
+            "Overview",
+            "Recommendations",
+            "Food Menu",
+            "Purchase History"
+        ],
+        label_visibility="visible"
+    )
+
+    st.divider()
+
+    st.markdown("### Customer Profile")
+
+    customers = sorted(
+        user_item_matrix.index.astype(str).tolist()
+    )
+
+    customer_id = st.selectbox(
+        "Customer account",
+        customers
+    )
+
+    st.caption("Select a customer profile to personalise the dashboard.")
+
+    st.divider()
+
+    st.caption("TasteWise | Machine Learning Food Discovery")
+
+
+# ==========================================================
+# 9. CUSTOMER DATA
+# ==========================================================
+
+history = user_item_matrix.loc[customer_id]
+
+history = history[history > 0]
+
+customer_transactions = transactions[
+    transactions["customer_id"] == customer_id
+]
+
+total_items = len(history)
+
+total_quantity = int(
+    customer_transactions["quantity"].sum()
+)
+
+customer_spending = customer_transactions.merge(
+    menu[["item_id", "price"]],
+    on="item_id",
+    how="left"
+)
+
+total_spending = (
+    customer_spending["quantity"] *
+    customer_spending["price"]
+).sum()
+
+
+# ==========================================================
+# 10. HERO SECTION
+# ==========================================================
 
 st.markdown("""
-<div class="hero">
+<div class="hero-panel">
 
-    <h1>🍽️ TasteWise</h1>
+    <h1>Discover Your Next Favourite Meal.</h1>
 
     <p>
-        Discover food you'll love.
-        Personalised recommendations powered by machine learning.
+        A smarter way to explore food.
+        TasteWise uses your purchase history to discover
+        menu items that match your interests.
     </p>
 
 </div>
 """, unsafe_allow_html=True)
 
 
-# =========================================================
-# 11. CUSTOMER ACCOUNT SIDEBAR
-# =========================================================
+# ==========================================================
+# 11. OVERVIEW PAGE
+# ==========================================================
 
-st.sidebar.markdown(
-    "## 👤 Customer Account"
-)
+if page == "Overview":
 
-st.sidebar.caption(
-    "Choose your customer profile to explore personalised food."
-)
-
-customers = sorted(
-    user_item_matrix.index.astype(str).tolist()
-)
-
-customer_id = st.sidebar.selectbox(
-    "Customer ID",
-    customers
-)
-
-st.sidebar.divider()
-
-st.sidebar.markdown(
-    "### ⚙️ Recommendation Settings"
-)
-
-number_of_recommendations = st.sidebar.slider(
-    "Number of food suggestions",
-    min_value=1,
-    max_value=10,
-    value=5
-)
-
-st.sidebar.divider()
-
-st.sidebar.markdown(
-    """
-    **About TasteWise**
-
-    TasteWise analyses previous purchases
-    to discover food items that may interest you.
-    """
-)
-
-
-# =========================================================
-# 12. CUSTOMER STATISTICS
-# =========================================================
-
-history = user_item_matrix.loc[customer_id]
-
-history = history[history > 0]
-
-total_items = len(history)
-
-total_quantity = int(
-    transactions[
-        transactions["customer_id"] == customer_id
-    ]["quantity"].sum()
-)
-
-total_customers = user_item_matrix.shape[0]
-
-total_menu_items = menu["item_id"].nunique()
-
-
-st.markdown(
-    '<div class="section-heading">Your Food Dashboard</div>',
-    unsafe_allow_html=True
-)
-
-col1, col2, col3 = st.columns(3)
-
-with col1:
-    st.metric(
-        "Food items purchased",
-        total_items
+    st.markdown(
+        '<div class="main-heading">Your Dashboard</div>',
+        unsafe_allow_html=True
     )
 
-with col2:
-    st.metric(
-        "Total units purchased",
-        total_quantity
+    st.markdown(
+        '<div class="sub-heading">'
+        'An overview of your food discovery and purchase activity.'
+        '</div>',
+        unsafe_allow_html=True
     )
 
-with col3:
-    st.metric(
-        "Available menu items",
-        total_menu_items
+    m1, m2, m3 = st.columns(3)
+
+    m1.metric(
+        "Food Items Purchased",
+        f"{total_items}"
     )
 
-
-# =========================================================
-# 13. PURCHASE HISTORY
-# =========================================================
-
-st.markdown(
-    '<div class="section-heading">🛍️ Your Purchase History</div>',
-    unsafe_allow_html=True
-)
-
-if history.empty:
-
-    st.info(
-        "You do not have any recorded purchases yet."
+    m2.metric(
+        "Total Units Ordered",
+        f"{total_quantity}"
     )
 
-else:
-
-    history_df = history.rename(
-        "Quantity Purchased"
-    ).reset_index()
-
-    history_df = history_df.merge(
-        menu,
-        on="item_id",
-        how="left"
+    m3.metric(
+        "Total Purchase Value",
+        f"KSh {total_spending:,.0f}"
     )
 
-    history_df = history_df.sort_values(
-        "Quantity Purchased",
-        ascending=False
+    st.divider()
+
+    st.subheader("⭐ Picked For You")
+
+    st.caption(
+        "Discover other menu items based on your purchase patterns."
     )
 
-    st.dataframe(
-        history_df[
-            [
-                "item_name",
-                "category",
-                "Quantity Purchased",
-                "price"
-            ]
-        ].rename(
-            columns={
-                "item_name": "Food Item",
-                "category": "Category",
-                "price": "Price (KSh)"
-            }
-        ),
-        use_container_width=True,
-        hide_index=True
+    recommendations = recommend_food(customer_id, 3)
+
+    if recommendations.empty:
+
+        recommendations = popular_food(3, customer_id)
+
+        st.info(
+            "Showing popular menu selections while personalised "
+            "recommendations are unavailable."
+        )
+
+    if recommendations.empty:
+
+        st.warning("No recommendations are currently available.")
+
+    else:
+
+        cols = st.columns(3)
+
+        for index, (_, item) in enumerate(
+            recommendations.iterrows()
+        ):
+
+            with cols[index]:
+
+                with st.container(border=True):
+
+                    st.markdown(
+                        f"### {category_icon(item['category'])} "
+                        f"{item['item_name']}"
+                    )
+
+                    st.caption(item["category"])
+
+                    st.markdown(
+                        f"**KSh {item['price']:,.0f}**"
+                    )
+
+                    st.caption(
+                        "Personalised suggestion"
+                        if "recommendation_score" in item.index
+                        else "Popular menu selection"
+                    )
+
+    st.divider()
+
+    st.subheader("Your Recent Food Purchases")
+
+    if customer_transactions.empty:
+
+        st.info("No purchase history is available.")
+
+    else:
+
+        recent = customer_transactions.merge(
+            menu[["item_id", "item_name", "category"]],
+            on="item_id",
+            how="left"
+        )
+
+        st.dataframe(
+            recent[
+                ["item_name", "category", "quantity"]
+            ].rename(
+                columns={
+                    "item_name": "Food Item",
+                    "category": "Category",
+                    "quantity": "Quantity"
+                }
+            ).head(5),
+            use_container_width=True,
+            hide_index=True
+        )
+
+
+# ==========================================================
+# 12. RECOMMENDATIONS PAGE
+# ==========================================================
+
+elif page == "Recommendations":
+
+    st.markdown(
+        '<div class="main-heading">Recommended For You</div>',
+        unsafe_allow_html=True
     )
 
-
-# =========================================================
-# 14. PERSONAL FOOD RECOMMENDATIONS
-# =========================================================
-
-st.divider()
-
-st.markdown(
-    '<div class="section-heading">⭐ Recommended For You</div>',
-    unsafe_allow_html=True
-)
-
-st.write(
-    "Food suggestions based on patterns in your previous purchases."
-)
-
-recommendations = recommend_food(
-    customer_id,
-    number_of_recommendations
-)
-
-personalised = not recommendations.empty
-
-if not personalised:
-
-    recommendations = popular_food(
-        number_of_recommendations,
-        customer_id
+    st.markdown(
+        '<div class="sub-heading">'
+        'Food discoveries generated from your previous purchases.'
+        '</div>',
+        unsafe_allow_html=True
     )
 
-    st.info(
-        "Personalised suggestions are not available for this "
-        "selection. Here are some popular menu items instead."
+    number = st.slider(
+        "Number of recommendations",
+        min_value=1,
+        max_value=10,
+        value=6
     )
 
-if recommendations.empty:
-
-    st.warning(
-        "There are currently no food recommendations available."
+    recommendations = recommend_food(
+        customer_id,
+        number
     )
 
-else:
+    if recommendations.empty:
 
-    # Display food recommendation cards
-    columns = st.columns(3)
+        recommendations = popular_food(
+            number,
+            customer_id
+        )
+
+        st.info(
+            "Personalised recommendations are unavailable. "
+            "These popular items are shown instead."
+        )
+
+    if recommendations.empty:
+
+        st.warning("No food items are available.")
+
+    else:
+
+        cols = st.columns(3)
+
+        for index, (_, item) in enumerate(
+            recommendations.iterrows()
+        ):
+
+            with cols[index % 3]:
+
+                with st.container(border=True):
+
+                    st.markdown(
+                        f"### {category_icon(item['category'])}"
+                    )
+
+                    st.markdown(
+                        f"#### {item['item_name']}"
+                    )
+
+                    st.caption(item["category"])
+
+                    st.markdown(
+                        f"## KSh {item['price']:,.0f}"
+                    )
+
+                    st.divider()
+
+                    if "recommendation_score" in item.index:
+
+                        max_score = max(
+                            recommendations[
+                                "recommendation_score"
+                            ].max(),
+                            0.000001
+                        )
+
+                        relative_score = np.clip(
+                            item["recommendation_score"] /
+                            max_score,
+                            0,
+                            1
+                        )
+
+                        st.caption("Relative recommendation score")
+
+                        st.progress(float(relative_score))
+
+                    else:
+
+                        st.caption("Popular menu selection")
+
+
+# ==========================================================
+# 13. FOOD MENU PAGE
+# ==========================================================
+
+elif page == "Food Menu":
+
+    st.markdown(
+        '<div class="main-heading">Explore Our Menu</div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        '<div class="sub-heading">'
+        'Explore the available food and discover something delicious.'
+        '</div>',
+        unsafe_allow_html=True
+    )
+
+    categories = ["All Categories"] + sorted(
+        menu["category"].dropna().unique().tolist()
+    )
+
+    selected_category = st.selectbox(
+        "Choose a category",
+        categories
+    )
+
+    filtered_menu = menu.copy()
+
+    if selected_category != "All Categories":
+
+        filtered_menu = filtered_menu[
+            filtered_menu["category"] == selected_category
+        ]
+
+    cols = st.columns(3)
 
     for index, (_, item) in enumerate(
-        recommendations.iterrows()
+        filtered_menu.iterrows()
     ):
 
-        with columns[index % 3]:
+        with cols[index % 3]:
 
             with st.container(border=True):
 
                 st.markdown(
-                    f"""
-                    <div class="food-card">
-
-                        <span class="food-category">
-                            {item['category']}
-                        </span>
-
-                        <h3>{item['item_name']}</h3>
-
-                        <div class="food-price">
-                            KSh {item['price']:,.0f}
-                        </div>
-
-                        <div class="food-description">
-                            {"Recommended from your purchase history"
-                            if personalised
-                            else "Popular menu selection"}
-                        </div>
-
-                    </div>
-                    """,
-                    unsafe_allow_html=True
+                    f"### {category_icon(item['category'])}"
                 )
 
-                if personalised:
+                st.markdown(
+                    f"#### {item['item_name']}"
+                )
 
-                    max_score = max(
-                        recommendations[
-                            "recommendation_score"
-                        ].max(),
-                        0.000001
-                    )
+                st.caption(item["category"])
 
-                    score_percentage = float(
-                        item["recommendation_score"]
-                        / max_score
-                    )
-
-                    score_percentage = np.clip(
-                        score_percentage,
-                        0,
-                        1
-                    )
-
-                    st.caption("Relative recommendation score")
-
-                    st.progress(score_percentage)
+                st.markdown(
+                    f"## KSh {item['price']:,.0f}"
+                )
 
 
-# =========================================================
-# 15. COMPLETE MENU
-# =========================================================
+# ==========================================================
+# 14. PURCHASE HISTORY PAGE
+# ==========================================================
+
+elif page == "Purchase History":
+
+    st.markdown(
+        '<div class="main-heading">Your Purchase History</div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        '<div class="sub-heading">'
+        'Review your previous food purchases.'
+        '</div>',
+        unsafe_allow_html=True
+    )
+
+    if customer_transactions.empty:
+
+        st.info("No purchases have been recorded.")
+
+    else:
+
+        history_display = customer_transactions.merge(
+            menu,
+            on="item_id",
+            how="left"
+        )
+
+        history_display["Total Price"] = (
+            history_display["quantity"] *
+            history_display["price"]
+        )
+
+        columns_to_show = [
+            "item_name",
+            "category",
+            "quantity",
+            "price",
+            "Total Price"
+        ]
+
+        if "purchase_date" in history_display.columns:
+            columns_to_show.insert(0, "purchase_date")
+
+        st.dataframe(
+            history_display[columns_to_show].rename(
+                columns={
+                    "purchase_date": "Purchase Date",
+                    "item_name": "Food Item",
+                    "category": "Category",
+                    "quantity": "Quantity",
+                    "price": "Unit Price (KSh)",
+                    "Total Price": "Total (KSh)"
+                }
+            ),
+            use_container_width=True,
+            hide_index=True
+        )
+
+        st.metric(
+            "Total Purchase Value",
+            f"KSh {total_spending:,.0f}"
+        )
+
+
+# ==========================================================
+# 15. FOOTER
+# ==========================================================
 
 st.divider()
 
-st.markdown(
-    '<div class="section-heading">🍴 Explore Our Menu</div>',
-    unsafe_allow_html=True
-)
-
-st.write(
-    "Browse the food items currently available in our menu."
-)
-
-categories = ["All Categories"] + sorted(
-    menu["category"].dropna().unique().tolist()
-)
-
-selected_category = st.selectbox(
-    "Filter by food category",
-    categories
-)
-
-filtered_menu = menu.copy()
-
-if selected_category != "All Categories":
-
-    filtered_menu = filtered_menu[
-        filtered_menu["category"] == selected_category
-    ]
-
-display_menu = filtered_menu[
-    ["item_name", "category", "price"]
-].rename(
-    columns={
-        "item_name": "Food Item",
-        "category": "Category",
-        "price": "Price (KSh)"
-    }
-)
-
-st.dataframe(
-    display_menu,
-    use_container_width=True,
-    hide_index=True
-)
-
-
-# =========================================================
-# 16. FOOTER
-# =========================================================
-
-st.divider()
-
-st.markdown(
-    """
-    <div style="text-align:center; padding:15px;">
-
-        <strong style="color:#246B4B;">
-            TasteWise Food Machine Leraning Recommendation System
-        </strong>
-
-        <p style="color:#7B8492; font-size:13px;">
-            Powered by Item-Based Collaborative Filtering
-            and Cosine Similarity.
-        </p>
-
-        <p style="color:#7B8492; font-size:12px;">
-            Personalised food discovery through machine learning.
-        </p>
-
-    </div>
-    """,
-    unsafe_allow_html=True
+st.caption(
+    "TasteWise | Personalised Food Discovery | "
+    "Item-Based Collaborative Filtering"
 )
