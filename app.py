@@ -482,16 +482,9 @@ total_spending = (
 # ==========================================================
 
 st.markdown("""
-<div class="hero-panel">
-
-    <h1>Discover Your Next Favourite Meal.</h1>
-
-    <p>
-        A smarter way to explore food.
-        TasteWise uses your purchase history to discover
-        menu items that match your interests.
-    </p>
-
+<div class="top-header">
+    <div class="brand">TASTEWlSE</div>
+    <div class="header-label">FOOD RECOMMENDATION PLATFORM</div>
 </div>
 """, unsafe_allow_html=True)
 
