@@ -1,0 +1,31 @@
+item_id,item_name,category,price,dietary_type,portion_size,currency
+F001,Classic Beef Burger,Burgers,450,Beef,Medium,KES
+F002,Chicken Burger,Burgers,420,Chicken,Medium,KES
+F003,Cheese Burger,Burgers,500,Beef,Medium,KES
+F004,Veggie Burger,Burgers,380,Vegetarian,Medium,KES
+F005,Double Beef Burger,Burgers,650,Beef,Large,KES
+F006,Margherita Pizza,Pizza,850,Vegetarian,Large,KES
+F007,BBQ Chicken Pizza,Pizza,1050,Chicken,Large,KES
+F008,Pepperoni Pizza,Pizza,1100,Beef,Large,KES
+F009,Vegetable Pizza,Pizza,900,Vegetarian,Large,KES
+F010,Hawaiian Pizza,Pizza,1000,Chicken,Large,KES
+F011,Grilled Chicken,Chicken,700,Chicken,Medium,KES
+F012,Chicken Wings,Chicken,600,Chicken,Medium,KES
+F013,Chicken Nuggets,Chicken,450,Chicken,Small,KES
+F014,Chicken Biryani,Rice Meals,650,Chicken,Medium,KES
+F015,Beef Pilau,Rice Meals,600,Beef,Medium,KES
+F016,Vegetable Fried Rice,Rice Meals,480,Vegetarian,Medium,KES
+F017,Beef Stew with Rice,Rice Meals,650,Beef,Medium,KES
+F018,Chips (French Fries),Sides,250,Vegetarian,Small,KES
+F019,Masala Chips,Sides,350,Vegetarian,Medium,KES
+F020,Coleslaw,Sides,180,Vegetarian,Small,KES
+F021,Fresh Garden Salad,Salads,350,Vegetarian,Medium,KES
+F022,Grilled Chicken Salad,Salads,550,Chicken,Medium,KES
+F023,Fresh Orange Juice,Drinks,200,Vegetarian,Small,KES
+F024,Mango Juice,Drinks,220,Vegetarian,Small,KES
+F025,Bottled Water,Drinks,100,Vegetarian,Small,KES
+F026,Soda,Drinks,150,Vegetarian,Small,KES
+F027,Vanilla Milkshake,Drinks,350,Vegetarian,Medium,KES
+F028,Chocolate Cake,Desserts,300,Vegetarian,Small,KES
+F029,Ice Cream,Desserts,250,Vegetarian,Small,KES
+F030,Fruit Salad,Desserts,280,Vegetarian,Small,KES
